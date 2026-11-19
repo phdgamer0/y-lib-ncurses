@@ -1,3 +1,10 @@
+// ncurses' TRUE/FALSE clash with y-- token names
+#define TRUE N_TRUE
+#define FALSE N_FALSE
+#include <ncurses.h>
+#undef TRUE
+#undef FALSE
+#undef OK
 #include "ylang/vm.hpp"
 #include <iostream>
 
@@ -984,4 +991,3 @@ extern "C" void YlangLoadModule(std::shared_ptr<Env> env, const std::vector<std:
 		modVal.ref = moduleNamespace;
 		env->set("Ncurses", modVal, false, false);
 	}
-}
