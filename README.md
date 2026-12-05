@@ -16,7 +16,7 @@ This will automatically clone the repository, build the shared library (`liby-nc
 
 ```ymm
 import Ncurses
-from Ncurses import *
+import * from Ncurses
 
 define function main(): {
     initscr()
